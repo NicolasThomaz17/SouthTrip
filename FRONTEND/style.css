@@ -1,9 +1,553 @@
 :root {
-    --cor-laranja-principal: #F3833B;
-    --Cor-azul-topo-principal:#16ABC2;
-    --Cor-azul-topo-secundario: #007A8D;
-    --Cor-título: #9A5233;
-    --Back-ground: #F5E8D8;
-    --Cor-texto: #fff;
+    --primary-color: #F3833B; 
+    --secondary-color: #CCCCCC; 
+    --accent-color: #9A5233; 
+    --light-color: #16ABC2; 
+    --dark-color: #007A8D; 
+    --text-color: #33312E;
+    --text-light: #A8A39D;
+    --background: #F5E8D8;
+    --gray-light: #F5F5F5;
+    --border-color: #E0E0E0;
     
+    /* Tipografia */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    /* Espaçamentos */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Bordas */
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+    
+    /* Sombras */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+    
+    /* Transições */
+    --transition: all 0.3s ease;
 }
+
+/*Seção Minhas viagens*/
+.header{
+    width: 100%;
+    padding-top: 0;
+}
+
+.header-top {
+    display: flex;
+    justify-content: flex-end; /* O PULO DO GATO: Joga tudo para a direita */
+    width: 100%; /* Garante que ocupe a tela toda */
+    padding-top: 10px; /* Um respiro no topo */
+}
+
+/* Parte Escura (Televendas) */
+.info-vendas {
+    background-color: #006C7A;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 10px 25px;
+    border-radius: 50px 0 0 50px; /* Redondo só na esquerda */
+    font-size: 0.85rem;
+    height: 60px; /* Altura fixa para alinhar com o lado */
+}
+
+.texto-vendas {
+    line-height: 1.2;
+    margin-left: 8px;
+}
+
+/* Parte Clara (Links) */
+.links-topo {
+    background-color: #1ABCD3;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px 10px 30px;
+    height: 60px; /* Mesma altura do escuro */
+}
+
+.links-topo a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.links-topo span {
+    margin-right: 5px;
+}
+
+/* O Botão Branco (Pílula) */
+.mobile-menu-button {
+    background-color: white;
+    padding: 5px 15px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--dark-color);
+    cursor: pointer;
+}
+
+.main-nav{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 20px 0;
+    flex-direction: column;
+
+}
+
+/*-- Header Principal --*/
+
+.header-main{
+    background-color: #Ffff; 
+    padding: 15px 0;
+    width: 100%;
+}
+
+.header-main .container {
+    position: relative;
+    display: flex !important;
+    justify-content: center; 
+    align-items: center;            
+    width: 100%;
+    max-width: 1200px;    
+    margin: 0 auto;        
+    padding: 0 20px;
+}
+
+.logo img {
+    position: absolute;
+    display: block; 
+    left: 20px; 
+    top: 50%;  
+    transform: translateY(-50%);
+}
+
+.main-nav {
+    display: flex !important;
+    flex-direction: row;            
+    align-items: center;            
+    gap: 40px;                      
+    list-style: none;               
+    margin: 0;
+    padding: 0;
+}
+.main-nav li a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    
+    color: var(--text-color); 
+    font-size: 0.9rem; 
+    font-weight: 500;
+    letter-spacing: 0.5px; 
+    transition: all 0.3s ease; 
+}
+.main-nav li a:hover{
+    color: var(--light-color); 
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    background-color: var(--cor-laranja-principal, #F58A4E);
+    padding: 60px 0 80px 0;
+    width: 100%;
+}
+
+.hero-title {
+    text-align: center;
+    color: #525252;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* --- CARD BRANCO --- */
+.search-card {
+    background-color: white;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- ABAS (TABS) --- */
+.search-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    border: none;
+    /* Fundo cinza suave quando inativo */
+    background: #F0F0F0; 
+    padding: 12px 25px;
+    border-radius: 20px;
+    
+    font-weight: 600;
+    color: #888; /* Texto cinza */
+    font-size: 0.9rem;
+    
+    cursor: pointer;
+    transition: all 0.3s ease; /* Animação suave de cor */
+}
+
+/* Estado Hover (Passar o mouse) */
+.tab-btn:hover {
+    background-color: #ffe0d0; /* Um laranja bem clarinho */
+    color: #F58A4E;
+}
+
+/* Estado Ativo (Selecionado via JS) */
+.tab-btn.active {
+    background-color: var(--cor-laranja-principal, #F58A4E);
+    color: white;
+    box-shadow: 0 4px 10px rgba(245, 138, 78, 0.4); /* Sombra laranja chique */
+}
+
+
+/* --- FORMULÁRIO (GRID) --- */
+.search-form {
+    display: grid;
+    /* Colunas: Origem/Destino (2 partes), Datas (1.2 partes), Viajantes (0.8), Botão (auto) */
+    grid-template-columns: 2fr 1.2fr 0.8fr auto; 
+    gap: 20px;
+    align-items: center;
+}
+
+/* Caixas Input (Onde a mágica acontece) */
+.input-group {
+    background-color: #F9F9F9;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px; /* Arredondamento */
+    display: flex; /* Flexbox permite que os filhos estiquem */
+    position: relative;
+    overflow: hidden; /* Importante: Garante que o conteúdo não vaze das bordas arredondadas */
+    height: 60px; /* Altura fixa para alinhar tudo */
+}
+
+/* Cada campo individual */
+.input-box {
+    padding: 5px 15px; /* Espaçamento interno */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    flex: 1; /* O SEGREDO: Estica para ocupar qualquer espaço vazio! */
+    position: relative;
+    
+    /* Transição suave se quisermos animar no futuro */
+    transition: all 0.3s ease;
+}
+
+.input-box label {
+    font-size: 0.75rem;
+    color: #999;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.input-box input {
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: #333;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+/* A borda esquerda que separa 'Volta' ou 'Destino' */
+/* Quando o JS esconde o elemento com essa classe, a borda some junto. Perfeito! */
+.border-left {
+    border-left: 1px solid #DDD; 
+}
+
+/* Ícones decorativos */
+.icon-input {
+    position: absolute;
+    right: 15px;
+    color: #CCC;
+    pointer-events: none;
+}
+
+/* Botão de Troca (Swap) */
+.swap-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--cor-laranja-principal, #F58A4E);
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+}
+
+/* Botão Buscar */
+.search-btn {
+    background-color: var(--cor-laranja-principal, #F58A4E);
+    color: white;
+    border: none;
+    padding: 0 40px; /* Padding lateral */
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    height: 60px; /* Mesma altura dos inputs */
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #d6763f; 
+    transform: translateY(-2px); /* Leve subida ao passar o mouse */
+}
+
+/* --- SEÇÃO PACOTES --- */
+.packages-section {
+    background-color: #F5F1EB; /* Bege do fundo */
+    padding: 60px 0;
+    width: 100%;
+}
+
+.packages-section .container {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: space-between;
+    gap: 40px; /* Espaço entre o texto e o card */
+    max-width: 1200px; /* Garante alinhamento com o topo */
+}
+
+.packages-intro {
+    flex: 1; /* Ocupa 1 parte do espaço */
+    max-width: 300px;
+}
+
+.section-title {
+    color: #8B5E3C; /* Marrom avermelhado da imagem */
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 2px solid #F58A4E; /* Laranja */
+    color: #8B5E3C; /* Texto Marrom */
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #F58A4E;
+    color: white;
+}
+.carousel-container {
+    flex: 2; /* O card ocupa mais espaço que o texto (2x) */
+    position: relative; /* Para posicionar a setinha */
+    display: flex;
+    align-items: center;
+}
+
+/* O CARD GIGANTE */
+.package-card {
+    background-color: #ECEFF4; /* Cinza azulado bem clarinho do fundo do card */
+    border-radius: 20px;
+    display: flex; /* Divide imagem e texto lado a lado */
+    width: 100%;
+    overflow: hidden; /* Garante que a imagem não saia das bordas redondas */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* A sombra forte da imagem */
+    min-height: 350px; /* Altura mínima para ficar imponente */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Sombra normal */
+    transform: translateY(0);
+    transition: all 0.4s ease; /* Tudo que mudar vai demorar 0.4s */
+    cursor: pointer
+}
+
+/* Lado da Imagem */
+.card-image {
+    width: 50%; /* Metade do card */
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem preencher tudo sem esticar */
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Lado do Conteúdo */
+.card-content {
+    width: 50%; /* Outra metade */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.package-card:hover {
+    transform: scale(1.1); 
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+
+}
+/* Tipografia do Card */
+.promo-title {
+    font-family: 'Arial Black', sans-serif; /* Fonte grossa */
+    color: #FFF;
+    text-shadow: 0px 2px 4px rgba(0,0,0,0.3); /* Sombra no texto */
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #fff; /* Cor base do "ESQUENTA" */
+}
+
+.promo-title span {
+    color: #F58A4E; /* Laranja do "BLACK FRIDAY" */
+    display: block; /* Pula linha */
+    font-size: 1.8rem;
+}
+
+.destiny-title {
+    color: #8B5E3C;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price-box {
+    margin-bottom: 10px;
+}
+
+.old-price {
+    display: block;
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.new-price {
+    color: #8B5E3C;
+    font-size: 1.2rem;
+}
+
+.new-price strong {
+    font-size: 1.6rem;
+    color: #8B5E3C;
+}
+
+.installments {
+    font-size: 0.8rem;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+/* Botão da Setinha (Laranja) */
+.nav-arrow-btn {
+    position: absolute;
+    right: -25px; /* Sai um pouco do card para a direita */
+    background-color: #F58A4E;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(245, 138, 78, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.nav-arrow-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 992px) {
+    .search-form {
+        grid-template-columns: 1fr; /* Vira uma coluna só no celular */
+        gap: 15px;
+    }
+    
+    .input-group {
+        width: 100%;
+    }
+    
+    .search-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    /* Ajuste para as abas não quebrarem em telas muito pequenas */
+    .search-tabs {
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+}
+
+/* --- RESPONSIVIDADE (MEDIA QUERIES) --- */
+
+/* Tablet e Telas menores (Abaixo de 992px) */
+@media (max-width: 992px) {
+    /* Esconde os textos "Ajuda" e "Minhas Viagens", deixa só ícones ou some tudo */
+    .link-ajuda, .link-viagens {
+        display: none; 
+    }
+    
+    /* Podemos diminuir o tamanho da fonte */
+    .info-vendas {
+        padding: 10px 15px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Celular (Abaixo de 600px) */
+@media (max-width: 600px) {
+    /* No celular, talvez seja melhor esconder o televendas e deixar só o menu */
+    .info-vendas {
+        display: none; 
+    }
+    
+    .header-top {
+        padding-top: 0;
+    }
+    
+    .links-topo {
+        width: 100%; /* Ocupa a largura toda */
+        justify-content: space-between; /* Espalha o conteúdo */
+        border-radius: 0 0 0 20px; /* Um detalhe visual */
+    }
+    
+    /* Faz o botão branco aparecer sempre */
+    .mobile-menu-button {
+        margin-left: auto; /* Empurra para a direita se estiver sozinho */
+    }
+}
+
